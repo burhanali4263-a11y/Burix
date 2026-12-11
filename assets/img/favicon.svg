@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 400 400" role="img" aria-label="BURIX">
+  <rect width="400" height="400" rx="64" fill="#0d0d0d"/>
+  <!-- Compact vector monogram following the supplied BURIX wordmark's B. -->
+  <path transform="translate(42 31)" fill="#dcff35" fill-rule="evenodd" d="M10 0H190C247 0 285 33 285 82C285 105 278 123 265 137C298 156 317 183 317 227C317 291 274 337 209 337H8Q0 337 0 329V8Q0 0 10 0ZM76 73V111Q76 120 86 120H175C216 120 216 60 175 60H90Q76 60 76 73ZM76 196V244Q76 255 88 255H192C247 255 247 182 192 182H90Q76 182 76 196Z"/>
+</svg>

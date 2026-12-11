@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BURIX · Creative Developer full-page preview</title>
+<style>
+:root{color-scheme:dark;--canvas:#0d1117;--line:#30363d;--fg:#f0f3f6;--muted:#aab1ba;--link:#80b0f5}
+*{box-sizing:border-box}body{margin:0;background:#090c11;color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1050px,calc(100% - 28px));margin:30px auto 50px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--canvas)}
+nav{background:#161b22;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 20px}
+nav span{font:600 13px ui-monospace,monospace;color:var(--muted)}
+button{font:inherit;font-size:13px;border:1px solid var(--line);background:#21262d;color:var(--fg);border-radius:6px;padding:4px 9px;cursor:pointer}
+article{padding:24px 20px 20px}img{display:block;width:100%;height:auto}picture{display:block}
+.row,footer{padding:8px 3.47%;font-size:clamp(12px,2vw,16px);color:var(--muted)}
+.row a,footer a{color:var(--link);text-decoration:none}.row a:hover,footer a:hover{text-decoration:underline}
+footer{border-top:1px solid var(--line);margin:10px 3.47%;padding:12px 0;font-size:12px}
+@media(max-width:560px){article{padding:10px 3px 6px}nav{padding:6px 10px}}
+</style></head><body><main><nav aria-label="Preview controls"><span>BURIX / README.md</span><button id="motion" type="button">Pause animations</button></nav><article><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/editorial/hero-still.png"><img src="assets/editorial/hero.gif" width="980" alt="BURIX profile header. Burhan Ali, creative developer based in Lahore, beside his monochrome portrait."></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/editorial/ticker-still.png"><img src="assets/editorial/ticker.gif" width="980" alt="Scrolling skills: HTML, CSS, JavaScript, Python, Bootstrap, graphic design, and AI development."></picture>
+<div class="row"><a href="https://github.com/burhanali4263-a11y">GitHub</a> / <a href="https://burixdesigner.me/">Website</a></div>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/editorial/about-still.png"><img src="assets/editorial/about.gif" width="980" alt="01. About: Burhan Ali is a software engineering student and graphic designer."></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/editorial/work-still.png"><img src="assets/editorial/work.gif" width="980" alt="02. Selected work: the BURIX personal portfolio and Capstivio, an in-progress two-person FYP."></picture>
+<div class="row"><a href="https://burixdesigner.me/">Portfolio</a> / <a href="https://burixdesigner.me/works.html">Design work</a></div>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/editorial/toolbox-still.png"><img src="assets/editorial/toolbox.gif" width="980" alt="03. Toolbox: HTML, CSS, JavaScript, Python, Bootstrap, and graphic design."></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/editorial/numbers-still.png"><img src="assets/editorial/numbers.gif" width="980" alt="04. Public GitHub snapshot: 7 contributions, 3 active days, and 2 public repositories on December 11, 2026."></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/editorial/contact-still.png"><img src="assets/editorial/contact.gif" width="980" alt="05. Say hi."></picture>
+<div class="row"><a href="https://github.com/burhanali4263-a11y">GitHub</a> / <a href="https://burixdesigner.me/">Website</a> / <a href="https://burixdesigner.me/contact.html">Contact</a></div>
+<footer>Creative Developer · <a href="https://www.gitskins.com/templates/creative-developer">Design reference</a></footer></article></main><script>
+const panels=[...document.querySelectorAll('picture')];
+const button=document.getElementById('motion');
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+panels.forEach(p=>{p.dataset.animate=p.querySelector('img').getAttribute('src');p.dataset.still=p.querySelector('source').getAttribute('srcset');});
+function apply(){
+ button.textContent=playing?'Pause animations':'Play animations';
+ button.setAttribute('aria-pressed',String(playing));
+ panels.forEach(p=>{p.querySelector('source').media='not all';p.querySelector('img').src=playing?p.dataset.animate:p.dataset.still;});
+}
+button.addEventListener('click',()=>{playing=!playing;apply();});apply();
+</script></body></html>
